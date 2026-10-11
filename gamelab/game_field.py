@@ -1,0 +1,110 @@
+import random
+from .game_field_iterator import GameFieldIterator
+
+
+class GameField:
+    def __init__(self, width, height, max_units):
+        if (width <= 0) or (height <= 0):
+            raise ValueError("Parameters of field must be positive.")
+        if (max_units < 1) or (max_units > (width * height)):
+            raise ValueError("There are no cells for this amount of units.")
+        self._width = width
+        self._height = height
+        self._max_units = max_units
+        self._cells = [[None] * width for _ in range(height)]
+        self._count = 0
+
+    def __iter__(self):
+        return GameFieldIterator(self)
+
+    def __deepcopy__(self, memo):
+        new_field = GameField(self._width, self._height, self._max_units)
+        for unit in self:
+            new_field.add_unit(unit.clone(), unit.x, unit.y)
+        return new_field
+
+    def transfer(self):
+        new_field = GameField(self._width, self._height, self._max_units)
+        new_field._cells = self._cells
+        new_field._count = self._count
+        self.clear()
+        return new_field
+
+    def fill_with(self, factory, kind, count):
+        if count < 0:
+            raise ValueError("Count can't be negative.")
+        if count > self._max_units - self._count:
+            raise OverflowError("Not enough room for this amount of units.")
+
+        free_cells = []
+        for y in range(self._height):
+            for x in range(self._width):
+                if self._cells[y][x] is None:
+                    free_cells.append((x, y))
+
+        for x, y in random.sample(free_cells, count):
+            self.add_unit(factory.create_unit(kind, x, y), x, y)
+        
+
+    @property
+    def height(self):
+        return self._height
+    
+    @property
+    def width(self):
+        return self._width
+
+    @property
+    def max_units(self):
+        return self._max_units
+
+    def _check_bounds(self, x, y):
+        if not(0 <= x < self._width and 0 <= y < self._height):
+            raise IndexError(f"({x}, {y}) are not in the field {self._width}x{self._height}.")
+
+    def get_unit(self, x, y):
+        self._check_bounds(x, y)
+        return self._cells[y][x]
+
+    def add_unit(self, unit, x, y):
+        self._check_bounds(x, y)
+        if self._count >= self._max_units:
+            raise OverflowError("Amount of units on the field is overflowed.")
+        if self._cells[y][x] is not None:
+            raise ValueError(f"The cell ({x}, {y}) is taken already.")
+        unit.move_to(x, y)
+        self._cells[y][x] = unit
+        self._count += 1
+
+    def remove_unit(self, x, y):
+        self._check_bounds(x, y)
+        if self._cells[y][x] is None:
+            raise ValueError(f"The cell ({x}, {y}) is empty already.")
+        unit = self._cells[y][x]
+        self._cells[y][x] = None
+        self._count -= 1
+        return unit
+
+    def move_unit(self, x, y, new_x, new_y):
+        self._check_bounds(x, y)
+        self._check_bounds(new_x, new_y)
+        if self._cells[y][x] is None:
+            raise ValueError(f"The cell ({x}, {y}) is empty.")
+        if self._cells[new_y][new_x] is not None:
+            raise ValueError(f"The cell ({new_x},{new_y}) is taken already.")
+        unit = self._cells[y][x]
+        self._cells[y][x] = None
+        self._cells[new_y][new_x] = unit
+        unit.move_to(new_x, new_y)
+
+    def clear(self):
+        self._cells = [[None] * self._width for _ in range(self._height)]  
+        self._count = 0 
+
+    def __len__(self):
+        return self._count
+
+    def is_empty(self):
+        return self._count == 0
+        
+    
