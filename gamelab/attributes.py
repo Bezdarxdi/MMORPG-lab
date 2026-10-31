@@ -12,12 +12,12 @@ class Health :
     def decrease(self, amount):
         if amount < 0 :
             raise ValueError("Amount can't be negative.")
-        self._value=max(0,self._value - amount)
+        self._value = max(0,self._value - amount)
 
     def increase(self,amount):
         if amount < 0 :
             raise ValueError("Amount can't be negative.")
-        self._value=min(self._max_value,self._value + amount)
+        self._value = min(self._max_value,self._value + amount)
 
     def is_zero(self):
         return self._value == 0
@@ -27,7 +27,7 @@ class Armor:
     def __init__(self,value):
         if value < 0 :
             raise ValueError("Armor can't be negative.")
-        self._value=value
+        self._value = value
 
     @property
     def value(self):
@@ -41,7 +41,7 @@ class Attack:
     def __init__(self,value):
         if value < 0 :
             raise ValueError("Attack can't be negative.")
-        self._value=value
+        self._value = value
 
     @property
     def value(self):
@@ -49,3 +49,8 @@ class Attack:
     
     def calculate_damage(self,target_armor):
         return target_armor.reduce_damage(self.value)
+    
+    def increase(self, amount):
+        if amount < 0 :
+            raise ValueError("Amount can't be negative.")
+        self._value = self._value + amount

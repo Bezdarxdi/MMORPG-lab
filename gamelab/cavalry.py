@@ -1,5 +1,6 @@
 import copy
 from .unit import Unit
+from .unit_type import UnitType
 
 
 class Cavalry(Unit):
@@ -12,6 +13,9 @@ class Cataphract(Cavalry):
 
     def clone(self):
         return copy.deepcopy(self)
+    
+    def unit_type(self):
+        return UnitType.CATAPHRACT
 
 
 class HorseArcher(Cavalry):
@@ -20,3 +24,6 @@ class HorseArcher(Cavalry):
 
     def clone(self):
         return copy.deepcopy(self)
+
+    def unit_type(self):
+        return UnitType.HORSE_ARCHER
