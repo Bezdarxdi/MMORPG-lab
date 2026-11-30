@@ -8,6 +8,10 @@ class Health :
     @property
     def value(self):
         return self._value
+
+    @property
+    def max_value(self):
+        return self._max_value
     
     def decrease(self, amount):
         if amount < 0 :
@@ -18,6 +22,10 @@ class Health :
         if amount < 0 :
             raise ValueError("Amount can't be negative.")
         self._value = min(self._max_value,self._value + amount)
+
+    def restore(self):
+        """Полное восстановление здоровья до максимума."""
+        self._value = self._max_value
 
     def is_zero(self):
         return self._value == 0
@@ -54,3 +62,8 @@ class Attack:
         if amount < 0 :
             raise ValueError("Amount can't be negative.")
         self._value = self._value + amount
+
+    def decrease(self, amount):
+        if amount < 0 :
+            raise ValueError("Amount can't be negative.")
+        self._value = max(0, self._value - amount)

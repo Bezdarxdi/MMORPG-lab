@@ -1,5 +1,8 @@
+import copy
 import random
 from .game_field_iterator import GameFieldIterator
+from .terrain import Plains, Forest, Mountains, Swamp
+from .terrain_proxy import TerrainProxy
 
 
 class GameField:
@@ -13,21 +16,36 @@ class GameField:
         self._max_units = max_units
         self._cells = [[None] * width for _ in range(height)]
         self._count = 0
+        self._terrain = self._make_plains()
+        self._objects = {}   # (x, y) -> NeutralObject
+
+    def _make_plains(self):
+        return [[TerrainProxy(Plains()) for _ in range (self._width)] for _ in range (self._height)]
 
     def __iter__(self):
         return GameFieldIterator(self)
 
     def __deepcopy__(self, memo):
         new_field = GameField(self._width, self._height, self._max_units)
+        memo[id(self)] = new_field
+        for y in range(self._height):
+            for x in range(self._width):
+                new_field.set_terrain(x, y, self._terrain[y][x].real)
         for unit in self:
             new_field.add_unit(unit.clone(), unit.x, unit.y)
+        for (x, y), obj in self._objects.items():
+            new_field._objects[(x, y)] = copy.copy(obj)
         return new_field
 
     def transfer(self):
         new_field = GameField(self._width, self._height, self._max_units)
         new_field._cells = self._cells
         new_field._count = self._count
+        new_field._terrain = self._terrain
+        new_field._objects = self._objects
         self.clear()
+        self._terrain = self._make_plains()
+        self._objects = {}
         return new_field
 
     def fill_with(self, factory, kind, count):
@@ -106,5 +124,42 @@ class GameField:
 
     def is_empty(self):
         return self._count == 0
-        
-    
+
+    # ---- ландшафт ----
+
+    def get_terrain(self, x, y):
+        self._check_bounds(x, y)
+        return self._terrain[y][x]
+
+    def set_terrain(self, x, y, terrain):
+        """Ставит ландшафт в клетку. Снаружи всегда лежит прокси."""
+        self._check_bounds(x, y)
+        if not isinstance(terrain, TerrainProxy):
+            terrain = TerrainProxy(terrain)
+        self._terrain[y][x] = terrain
+
+    # ---- нейтральные объекты ----
+
+    def place_neutral_object(self, obj, x, y):
+        self._check_bounds(x, y)
+        if (x, y) in self._objects:
+            raise ValueError(f"The cell ({x}, {y}) already has a neutral object.")
+        self._objects[(x, y)] = obj
+
+    def get_neutral_object_at(self, x, y):
+        self._check_bounds(x, y)
+        return self._objects.get((x, y))
+
+    def remove_neutral_object(self, x, y):
+        self._check_bounds(x, y)
+        if (x, y) not in self._objects:
+            raise ValueError(f"There is no neutral object at ({x}, {y}).")
+        return self._objects.pop((x, y))
+
+    def neutral_count(self):
+        return len(self._objects)
+
+    def iter_neutral_objects(self):
+        """Генератор по нейтральным объектам: (x, y, объект), строка за строкой."""
+        for (x, y), obj in sorted(self._objects.items(), key=lambda item: (item[0][1], item[0][0])):
+            yield x, y, obj
