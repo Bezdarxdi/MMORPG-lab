@@ -1,6 +1,6 @@
 import logging
 import sys
-from .scenarios import run_all
+from gamelab.scenarios import run_all
 
 
 def setup_logging(log_file="game.log"):

@@ -1,0 +1,115 @@
+2026-12-01 03:04:23,652 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,652 game.base [Base] 03:04:23: Swordsman created at (3,2). Units: 1/10
+2026-12-01 03:04:23,652 game.proxy [Proxy] Plains.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,652 game.base [Base] 03:04:23: Spearman created at (3,3). Units: 2/10
+2026-12-01 03:04:23,652 game.proxy [Proxy] Plains.is_passable(LIGHT_ARCHER) -> True
+2026-12-01 03:04:23,652 game.base [Base] 03:04:23: LightArcher created at (4,2). Units: 3/10
+2026-12-01 03:04:23,652 game.proxy [Proxy] Plains.is_passable(HEAVY_ARCHER) -> True
+2026-12-01 03:04:23,652 game.base [Base] 03:04:23: HeavyArcher created at (5,3). Units: 4/10
+2026-12-01 03:04:23,652 game.proxy [Proxy] Plains.is_passable(CATAPHRACT) -> True
+2026-12-01 03:04:23,653 game.base [Base] 03:04:23: Cataphract created at (4,4). Units: 5/10
+2026-12-01 03:04:23,653 game.proxy [Proxy] Plains.is_passable(HORSE_ARCHER) -> True
+2026-12-01 03:04:23,653 game.base [Base] 03:04:23: HorseArcher created at (6,2). Units: 6/10
+2026-12-01 03:04:23,653 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,654 game.base [Base] 03:04:23: Swordsman created at (5,5). Units: 1/10
+2026-12-01 03:04:23,654 game.proxy [Proxy] Plains.is_passable(CATAPHRACT) -> True
+2026-12-01 03:04:23,654 game.base [Base] 03:04:23: Cataphract created at (5,6). Units: 2/10
+2026-12-01 03:04:23,654 game.proxy [Proxy] Plains.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,654 game.base [Base] 03:04:23: Spearman created at (3,8). Units: 3/10
+2026-12-01 03:04:23,654 game.proxy [Proxy] Mountains.is_passable(CATAPHRACT) -> False
+2026-12-01 03:04:23,654 game.controller [Move] Cataphract: (6,4) is impassable for this unit
+2026-12-01 03:04:23,655 game.proxy [Proxy] Forest.is_passable(CATAPHRACT) -> False
+2026-12-01 03:04:23,655 game.controller [Move] Cataphract: (6,5) is impassable for this unit
+2026-12-01 03:04:23,655 game.proxy [Proxy] Forest.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,655 game.proxy [Proxy] cache: Forest.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,655 game.proxy [Proxy] Forest.get_speed_modifier(SWORDSMAN) -> 0.5
+2026-12-01 03:04:23,655 game.controller [Move] Swordsman (5,5) -> (6,5)
+2026-12-01 03:04:23,655 game.proxy [Proxy] Swamp.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,655 game.proxy [Proxy] cache: Swamp.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,655 game.proxy [Proxy] Swamp.get_speed_modifier(SPEARMAN) -> 0.5
+2026-12-01 03:04:23,656 game.controller [Move] Spearman: distance 3 > allowed 1 on this terrain
+2026-12-01 03:04:23,656 game.proxy [Proxy] Plains.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,656 game.proxy [Proxy] cache: Plains.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,656 game.proxy [Proxy] Plains.get_speed_modifier(SPEARMAN) -> 1
+2026-12-01 03:04:23,656 game.controller [Move] Spearman (3,8) -> (6,9)
+2026-12-01 03:04:23,656 game.proxy [Proxy] cache: Forest.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,656 game.proxy [Proxy] Forest.get_defense_bonus(SWORDSMAN) -> 3
+2026-12-01 03:04:23,656 game.base [Base] 03:04:23: Swordsman took 7 damage, health 93
+2026-12-01 03:04:23,656 game.controller [Attack] Spearman hits Swordsman: damage 7 (terrain defense 3)
+2026-12-01 03:04:23,656 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,656 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,656 game.proxy [Proxy] Plains.get_speed_modifier(SWORDSMAN) -> 1
+2026-12-01 03:04:23,657 game.controller [Move] Swordsman (6,5) -> (5,5)
+2026-12-01 03:04:23,657 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,657 game.proxy [Proxy] Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,657 game.base [Base] 03:04:23: Swordsman took 10 damage, health 83
+2026-12-01 03:04:23,657 game.controller [Attack] Spearman hits Swordsman: damage 10 (terrain defense 0)
+2026-12-01 03:04:23,657 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,658 game.base [Base] 03:04:23: Swordsman created at (5,5). Units: 1/10
+2026-12-01 03:04:23,658 game.proxy [Proxy] Plains.is_passable(LIGHT_ARCHER) -> True
+2026-12-01 03:04:23,658 game.base [Base] 03:04:23: LightArcher created at (6,5). Units: 2/10
+2026-12-01 03:04:23,658 game.proxy [Proxy] Plains.is_passable(HORSE_ARCHER) -> True
+2026-12-01 03:04:23,658 game.base [Base] 03:04:23: HorseArcher created at (7,5). Units: 3/10
+2026-12-01 03:04:23,658 game.base [Base] resources +80 -> 840
+2026-12-01 03:04:23,658 game.neutral [Chest] Swordsman used it (ResourceStrategy)
+2026-12-01 03:04:23,658 game.base [Base] 03:04:23: Swordsman took 25 damage, health 75
+2026-12-01 03:04:23,658 game.neutral [Trap] Swordsman used it (DamageStrategy)
+2026-12-01 03:04:23,658 game.neutral [Altar] Swordsman used it (AttackBoostStrategy)
+2026-12-01 03:04:23,659 game.neutral [Altar] LightArcher used it (RangeBoostStrategy)
+2026-12-01 03:04:23,659 game.neutral [Altar] HorseArcher used it (SpeedBoostStrategy)
+2026-12-01 03:04:23,659 game.neutral [Altar] Swordsman used it (AttackBoostStrategy)
+2026-12-01 03:04:23,659 game.neutral [EnergySource] Swordsman used it (HealthRestoreStrategy)
+2026-12-01 03:04:23,659 game.controller [Turn] 1 finished
+2026-12-01 03:04:23,659 game.controller [Turn] 2 finished
+2026-12-01 03:04:23,659 game.controller [Turn] 3 finished
+2026-12-01 03:04:23,659 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,660 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,660 game.proxy [Proxy] Plains.get_speed_modifier(SWORDSMAN) -> 1
+2026-12-01 03:04:23,660 game.controller [Move] Swordsman (5,5) -> (5,6)
+2026-12-01 03:04:23,660 game.base [Base] resources +50 -> 890
+2026-12-01 03:04:23,660 game.neutral [Chest] Swordsman used it (ResourceStrategy)
+2026-12-01 03:04:23,660 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,660 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,660 game.proxy [Proxy] Plains.get_speed_modifier(SWORDSMAN) -> 1
+2026-12-01 03:04:23,660 game.controller [Move] Swordsman (5,6) -> (5,7)
+2026-12-01 03:04:23,660 game.base [Base] 03:04:23: Swordsman took 20 damage, health 80
+2026-12-01 03:04:23,660 game.neutral [Trap] Swordsman used it (DamageStrategy)
+2026-12-01 03:04:23,661 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,661 game.base [Base] 03:04:23: Swordsman created at (5,5). Units: 1/10
+2026-12-01 03:04:23,661 game.proxy [Proxy] Plains.is_passable(LIGHT_ARCHER) -> True
+2026-12-01 03:04:23,661 game.base [Base] 03:04:23: LightArcher created at (7,7). Units: 2/10
+2026-12-01 03:04:23,661 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,661 game.proxy [Proxy] Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,661 game.base [Base] 03:04:23: Swordsman took 15 damage, health 85
+2026-12-01 03:04:23,661 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,661 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,661 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,661 game.base [Base] 03:04:23: Swordsman took 15 damage, health 70
+2026-12-01 03:04:23,661 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,661 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,661 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,662 game.base [Base] 03:04:23: Swordsman took 15 damage, health 55
+2026-12-01 03:04:23,662 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,662 game.base [Base] 03:04:23: Swordsman took 15 damage, health 40
+2026-12-01 03:04:23,662 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,662 game.base [Base] 03:04:23: Swordsman took 15 damage, health 25
+2026-12-01 03:04:23,662 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,662 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,662 game.base [Base] 03:04:23: Swordsman took 15 damage, health 10
+2026-12-01 03:04:23,663 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,663 game.proxy [Proxy] cache: Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,663 game.proxy [Proxy] cache: Plains.get_defense_bonus(SWORDSMAN) -> 0
+2026-12-01 03:04:23,663 game.base [Base] 03:04:23: Swordsman took 10 damage, health 0
+2026-12-01 03:04:23,663 game.base [Base] 03:04:23: Swordsman destroyed at (5,5). Units: 1/10
+2026-12-01 03:04:23,663 game.controller [Attack] Cataphract hits Swordsman: damage 15 (terrain defense 0)
+2026-12-01 03:04:23,663 game.proxy [Proxy] Plains.is_passable(SPEARMAN) -> True
+2026-12-01 03:04:23,663 game.base [Base] 03:04:23: Spearman created at (5,5). Units: 2/10
+2026-12-01 03:04:23,663 game.base [Base] takes 28 damage (defense 2), health 472
+2026-12-01 03:04:23,664 game.proxy [Proxy] Plains.is_passable(SWORDSMAN) -> True
+2026-12-01 03:04:23,664 game.base [Base] 03:04:23: Swordsman created at (5,5). Units: 1/10
+2026-12-01 03:04:23,664 game.base [Base] 03:04:23: Swordsman took 10 damage, health 90
