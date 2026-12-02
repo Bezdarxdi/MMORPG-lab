@@ -24,7 +24,6 @@ class Health :
         self._value = min(self._max_value,self._value + amount)
 
     def restore(self):
-        """Полное восстановление здоровья до максимума."""
         self._value = self._max_value
 
     def is_zero(self):
