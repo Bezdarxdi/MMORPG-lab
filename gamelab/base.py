@@ -17,7 +17,7 @@ class Base(IObserver):
             raise ValueError("Base must allow at least one unit.")
         if defense_level < 0 or resources < 0:
             raise ValueError("Defense level and resources can't be negative.")
-        field.get_terrain(x, y)   # проверка, что клетка есть на поле
+        field.get_terrain(x, y)
         self._field = field
         self._x = x
         self._y = y
