@@ -28,7 +28,6 @@ class TerrainProxy(Terrain):
         return self._cached("is_passable", unit_type)
 
     def get_speed_modifier(self, unit_type):
-        # Сначала проверка: если юнит не может войти, модификаторы не применяются.
         if not self.is_passable(unit_type):
             return 0
         return self._cached("get_speed_modifier", unit_type)
