@@ -8,7 +8,6 @@ log = logging.getLogger("game.base")
 
 
 class Base(IObserver):
-    """База: создаёт юнитов, ведёт их учёт и наблюдает за ними (Observer)."""
 
     def __init__(self, field, x, y, health=500, max_units=10,
                  defense_level=2, resources=1000):
@@ -77,7 +76,6 @@ class Base(IObserver):
     def is_destroyed(self):
         return self._health.is_zero()
 
-    # ---- ресурсы ----
 
     def add_resources(self, amount):
         if amount < 0:
@@ -92,7 +90,6 @@ class Base(IObserver):
             raise ValueError(f"Not enough resources: need {amount}, have {self._resources}.")
         self._resources -= amount
 
-    # ---- создание юнитов ----
 
     def create_unit(self, kind, x, y):
         if self.is_destroyed:
@@ -111,14 +108,13 @@ class Base(IObserver):
         if cost > self._resources:
             raise ValueError(f"Not enough resources: need {cost}, have {self._resources}.")
 
-        self._field.add_unit(unit, x, y)   # может бросить ошибку, тогда ничего не изменилось
+        self._field.add_unit(unit, x, y)
         self.spend_resources(cost)
         unit.subscribe(self)
         self._units.append(unit)
         unit.notify(UnitEvent(EventType.CREATED, unit))
         return unit
 
-    # ---- здоровье базы ----
 
     def take_damage(self, amount):
         if amount < 0:
@@ -131,7 +127,6 @@ class Base(IObserver):
             log.info("[Base] DESTROYED")
         return effective
 
-    # ---- Observer ----
 
     def on_unit_event(self, event):
         unit = event.unit
