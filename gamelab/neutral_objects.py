@@ -10,7 +10,6 @@ log = logging.getLogger("game.neutral")
 
 
 class NeutralObject(ABC):
-    """Нейтральный объект. Эффект задаёт стратегия (паттерн Strategy)."""
     _single_use = False
 
     def __init__(self, strategy=None):
@@ -25,7 +24,6 @@ class NeutralObject(ABC):
         return self._strategy
 
     def interact(self, unit):
-        """Возвращает True, если взаимодействие состоялось."""
         if self._consumed or not unit.is_alive():
             return False
         strategy = self._select_strategy(unit)
@@ -49,7 +47,6 @@ class NeutralObject(ABC):
 
 
 class Chest(NeutralObject):
-    """Сундук с золотом: ресурсы базы растут. Одноразовый."""
     _single_use = True
 
     def __init__(self, base, gold):
@@ -63,7 +60,6 @@ class Chest(NeutralObject):
 
 
 class Trap(NeutralObject):
-    """Ловушка: юнит получает урон. Одноразовая."""
     _single_use = True
 
     def __init__(self, damage):
@@ -77,7 +73,6 @@ class Trap(NeutralObject):
 
 
 class Altar(NeutralObject):
-    """Алтарь силы: разные типы юнитов получают разный временный бонус."""
 
     def __init__(self, turns=3):
         super().__init__()
@@ -104,7 +99,6 @@ class Altar(NeutralObject):
 
 
 class EnergySource(NeutralObject):
-    """Источник энергии: полное восстановление здоровья."""
 
     def __init__(self):
         super().__init__(HealthRestoreStrategy())
