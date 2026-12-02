@@ -20,15 +20,12 @@ UNIT_SYMBOLS = {
 
 
 class GameController:
-    """Связывает базу, карту, юнитов и нейтральные объекты."""
-
     def __init__(self, width=20, height=10, max_units=30, seed=None):
         self._rng = random.Random(seed)
         self.field = GameField(width, height, max_units)
         self.base = None
         self.turn = 0
 
-    # ---- подготовка карты ----
 
     def generate_terrain(self):
         classes = [Plains, Forest, Swamp, Mountains]
@@ -72,13 +69,11 @@ class GameController:
         for obj, (x, y) in zip(objects, cells):
             self.field.place_neutral_object(obj, x, y)
 
-    # ---- действия юнитов ----
 
     def move_unit(self, unit, new_x, new_y):
-        """Возвращает True, если юнит переместился. Нарушение правил даёт False."""
         if not unit.is_alive():
             return False
-        terrain = self.field.get_terrain(new_x, new_y)   # заодно проверка границ
+        terrain = self.field.get_terrain(new_x, new_y)  
         name = unit.get_type()
         if self.base is not None and (new_x, new_y) == (self.base.x, self.base.y):
             log.info("[Move] %s: cell (%d,%d) is the base", name, new_x, new_y)
@@ -111,7 +106,6 @@ class GameController:
         log.info("[Attack] %s hits %s: damage %d (terrain defense %d)",
                  attacker.get_type(), target.get_type(), damage, bonus)
         if not target.is_alive() and self.field.get_unit(target.x, target.y) is target:
-            # Юнит не принадлежал базе, поэтому убираем его с поля сами.
             self.field.remove_unit(target.x, target.y)
             log.info("[Attack] %s removed from the field", target.get_type())
         return damage
@@ -126,7 +120,6 @@ class GameController:
         return used
 
     def collect_consumed(self):
-        """Убирает с карты использованные объекты (после ручных операторов)."""
         removed = 0
         for x, y, obj in list(self.field.iter_neutral_objects()):
             if obj.is_consumed:
@@ -140,7 +133,6 @@ class GameController:
             unit.tick()
         log.info("[Turn] %d finished", self.turn)
 
-    # ---- отрисовка ----
 
     def _cell(self, x, y):
         if self.base is not None and (x, y) == (self.base.x, self.base.y):
