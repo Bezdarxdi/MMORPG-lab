@@ -17,7 +17,7 @@ class GameField:
         self._cells = [[None] * width for _ in range(height)]
         self._count = 0
         self._terrain = self._make_plains()
-        self._objects = {}   # (x, y) -> NeutralObject
+        self._objects = {}
 
     def _make_plains(self):
         return [[TerrainProxy(Plains()) for _ in range (self._width)] for _ in range (self._height)]
@@ -125,7 +125,6 @@ class GameField:
     def is_empty(self):
         return self._count == 0
 
-    # ---- ландшафт ----
 
     def get_terrain(self, x, y):
         self._check_bounds(x, y)
@@ -138,7 +137,6 @@ class GameField:
             terrain = TerrainProxy(terrain)
         self._terrain[y][x] = terrain
 
-    # ---- нейтральные объекты ----
 
     def place_neutral_object(self, obj, x, y):
         self._check_bounds(x, y)
