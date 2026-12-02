@@ -8,7 +8,6 @@ from .unit_type_info import UnitTypeInfo
 
 
 def _build_unit(unit_class, unit_type, x, y):
-    """Собирает юнит из карточки UnitTypeInfo."""
     info = UnitTypeInfo.get_info(unit_type)
     return unit_class(
         Health(info.max_health),
