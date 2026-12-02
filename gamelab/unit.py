@@ -15,10 +15,9 @@ class Unit(Observable, ABC):
         self._y = y
         self._attack_range = attack_range
         self._speed = speed
-        self._buffs = {}   # характеристика -> [прибавка, осталось ходов]
+        self._buffs = {}  
 
     def __deepcopy__(self, memo):
-        # Копия получает все данные юнита, но НЕ получает подписчиков.
         new_unit = self.__class__.__new__(self.__class__)
         memo[id(self)] = new_unit
         for name, value in self.__dict__.items():
@@ -74,8 +73,8 @@ class Unit(Observable, ABC):
 
     @abstractmethod
     def get_type(self):
-        """Return name of unit's class."""
-    
+        ...
+        
     def take_damage(self, amount):
         was_alive = self.is_alive()
         before = self._health.value
@@ -103,8 +102,7 @@ class Unit(Observable, ABC):
         damage = max(0, self._attack.calculate_damage(other.armor) - defense_bonus)
         other.take_damage(damage)
         return damage
-
-    # ---- временные баффы ----
+-
 
     def _change_stat(self, stat, amount):
         if stat == "attack":
@@ -120,8 +118,6 @@ class Unit(Observable, ABC):
             raise ValueError(f"Unknown stat: {stat}")
 
     def apply_buff(self, stat, amount, turns):
-        """Временная прибавка. Повторный бафф той же характеристики
-        не складывается, а только обновляет таймер."""
         if turns <= 0:
             raise ValueError("Turns must be positive.")
         if stat in self._buffs:
@@ -131,14 +127,12 @@ class Unit(Observable, ABC):
         self._buffs[stat] = [amount, turns]
 
     def tick(self):
-        """Конец хода: уменьшаем таймеры и откатываем истёкшие баффы."""
         for stat in list(self._buffs):
             self._buffs[stat][1] -= 1
             if self._buffs[stat][1] <= 0:
                 self._change_stat(stat, -self._buffs[stat][0])
                 del self._buffs[stat]
 
-    # ---- перегрузка операторов (взаимодействие с нейтральными объектами) ----
 
     def __add__(self, other):
         if not isinstance(other, Chest):
