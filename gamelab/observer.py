@@ -12,7 +12,6 @@ class EventType(Enum):
 
 @dataclass(frozen=True)
 class UnitEvent:
-    """Событие юнита: тип, сам юнит, величина урона, время."""
     type: EventType
     unit: object
     damage: int = 0
@@ -40,7 +39,6 @@ class IObservable(ABC):
 
 
 class Observable(IObservable):
-    """Готовая реализация списка подписчиков (юнит наследуется от неё)."""
 
     def __init__(self):
         self._observers = []
@@ -57,7 +55,6 @@ class Observable(IObservable):
         if observer in self._observers:
             self._observers.remove(observer)
 
-    def notify(self, event):
-        # Обходим копию: подписчик может отписаться прямо во время уведомления.
+    def notify(self, event):Ы
         for observer in list(self._observers):
             observer.on_unit_event(event)
