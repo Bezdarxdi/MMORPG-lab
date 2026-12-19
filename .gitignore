@@ -1,0 +1,8 @@
+__pycache__/
+.vscode/
+.venv/
+*.log
+game_log.json
+*.sav
+*.sav.tmp
+saves/

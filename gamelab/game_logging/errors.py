@@ -1,0 +1,6 @@
+class LogConfigError(ValueError):
+    ...
+
+
+class LogWriteError(OSError):
+    ...
